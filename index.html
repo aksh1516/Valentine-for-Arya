@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #ff4d6d, #ff758c);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #eee;
+      color: #555;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .message {
+      display: none;
+      font-size: 18px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music Popup -->
+  <div id="musicPopup" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; z-index:10;">
+    <div style="background:white; padding:30px; border-radius:20px; text-align:center; max-width:300px; animation: fadeIn 1s ease;">
+      <h2 style="color:#ff4d6d;">Turn on love music? 🎶💖</h2>
+      <p style="color:#555;">This moment is better with music</p>
+      <button id="playMusic" style="margin-top:15px; padding:10px 25px; border:none; border-radius:25px; background:#ff4d6d; color:white; font-size:16px; cursor:pointer;">Yes, play it 💕</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_2c8c8a8a6e.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="hearts"></div>
+
+  <div class="card">
+    <h1>Kshitiz asks 💌<br>Will you be my Valentine, Arya? 💘</h1>
+    <p>Arya, from the moment you came into my life, everything felt warmer 💕<br>Will you make this Valentine’s Day special with me?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+      Yay! 💞 I knew you'd say YES! Can't wait for our date 🥰🌹
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const message = document.getElementById('loveMessage');
+    const heartsContainer = document.querySelector('.hearts');
+    let noCount = 0;
+
+    noBtn.addEventListener('mouseover', () => {
+      noCount++;
+
+      if (noCount >= 3) {
+        noBtn.innerText = 'Yes 💖';
+        noBtn.style.background = 'linear-gradient(135deg, #ff4d6d, #ff758c)';
+        noBtn.style.color = 'white';
+        noBtn.style.boxShadow = '0 8px 20px rgba(255, 77, 109, 0.4)';
+        noBtn.onclick = () => yesBtn.click();
+        return;
+      }
+
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      createHearts();
+      setTimeout(() => {
+        window.location.href = "https://t.me/share/url?url=&text=Hey%20Arya%20💖%0A%0AYou%20just%20made%20my%20day%20by%20saying%20YES%20🥰%0A%0AI%20can’t%20wait%20to%20make%20beautiful%20memories%20together.%0A%0A—%20Kshitiz%20🌹";
+      }, 2000);
+    });
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  
+    const popup = document.getElementById('musicPopup');
+    const playBtn = document.getElementById('playMusic');
+    const music = document.getElementById('bgMusic');
+
+    playBtn.addEventListener('click', () => {
+      music.play();
+      popup.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
